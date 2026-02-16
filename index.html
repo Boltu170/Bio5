@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bones, Muscles & Joints - Physiology</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #D2B48C;
+        color: #000;
+        line-height: 1.6;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .slide {
+        background: #E8D7C3;
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        flex-grow: 1;
+        display: none;
+    }
+
+    .slide.active {
+        display: block;
+        animation: fadeIn 0.5s;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 20px;
+        color: #2C1810;
+        border-bottom: 4px solid #8B4513;
+        padding-bottom: 10px;
+    }
+
+    h2 {
+        font-size: 2em;
+        margin-bottom: 15px;
+        color: #2C1810;
+    }
+
+    h3 {
+        font-size: 1.5em;
+        margin: 20px 0 10px 0;
+        color: #4A2511;
+    }
+
+    .content {
+        margin: 20px 0;
+    }
+
+    .bullet-points {
+        margin: 15px 0;
+        padding-left: 20px;
+    }
+
+    .bullet-points li {
+        margin: 10px 0;
+        font-size: 1.1em;
+        line-height: 1.8;
+    }
+
+    .example-box {
+        background: #F5E6D3;
+        border-left: 5px solid #D2691E;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+    }
+
+    .example-box h3 {
+        margin-top: 0;
+        color: #D2691E;
+    }
+
+    .definition-toggle {
+        background: #8B4513;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        font-size: 1em;
+        border-radius: 8px;
+        cursor: pointer;
+        margin: 15px 0;
+        transition: all 0.3s;
+    }
+
+    .definition-toggle:hover {
+        background: #A0522D;
+        transform: translateY(-2px);
+    }
+
+    .definition-content {
+        display: none;
+        background: #FFF8DC;
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 8px;
+        border: 2px solid #8B4513;
+    }
+
+    .definition-content.show {
+        display: block;
+        animation: slideDown 0.3s;
+    }
+
+    @keyframes slideDown {
+        from { opacity: 0; max-height: 0; }
+        to { opacity: 1; max-height: 1000px; }
+    }
+
+    .mcq-section {
+        background: #FFE4B5;
+        padding: 25px;
+        margin: 25px 0;
+        border-radius: 10px;
+        border: 3px solid #CD853F;
+    }
+
+    .mcq-question {
+        font-size: 1.2em;
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #2C1810;
+    }
+
+    .mcq-options {
+        list-style: none;
+        padding: 0;
+    }
+
+    .mcq-option {
+        background: white;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 2px solid transparent;
+    }
+
+    .mcq-option:hover {
+        background: #FFF8DC;
+        border-color: #8B4513;
+        transform: translateX(5px);
+    }
+
+    .mcq-option.correct {
+        background: #90EE90;
+        border-color: #228B22;
+    }
+
+    .mcq-option.incorrect {
+        background: #FFB6C6;
+        border-color: #DC143C;
+    }
+
+    .mcq-feedback {
+        display: none;
+        margin-top: 15px;
+        padding: 15px;
+        border-radius: 8px;
+        font-size: 1em;
+        line-height: 1.6;
+    }
+
+    .mcq-feedback.show {
+        display: block;
+    }
+
+    .mcq-feedback.correct-feedback {
+        background: #D4EDDA;
+        border: 2px solid #28A745;
+        color: #155724;
+    }
+
+    .mcq-feedback.incorrect-feedback {
+        background: #F8D7DA;
+        border: 2px solid #DC3545;
+        color: #721C24;
+    }
+
+    .navigation {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #8B4513;
+    }
+
+    .nav-btn {
+        background: #8B4513;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.1em;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+        background: #A0522D;
+        transform: scale(1.05);
+    }
+
+    .nav-btn:disabled {
+        background: #A9A9A9;
+        cursor: not-allowed;
+    }
+
+    .progress {
+        text-align: center;
+        font-size: 1.2em;
+        color: #2C1810;
+        font-weight: bold;
+    }
+
+    .visual-diagram {
+        text-align: center;
+        margin: 20px 0;
+        font-size: 3em;
+    }
+
+    .highlight {
+        background: #FFD700;
+        padding: 2px 5px;
+        border-radius: 3px;
+        font-weight: bold;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+    }
+
+    table th, table td {
+        border: 2px solid #8B4513;
+        padding: 12px;
+        text-align: left;
+    }
+
+    table th {
+        background: #CD853F;
+        color: white;
+        font-weight: bold;
+    }
+
+    table td {
+        background: #FFF8DC;
+    }
+
+    .diagram-label {
+        background: #FFE4B5;
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 8px;
+        border: 2px solid #CD853F;
+    }
+
+    .simple-box {
+        background: #FFFACD;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 8px;
+        border-left: 4px solid #8B4513;
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+
+```
+    <!-- Slide 1: Title -->
+    <div class="slide active">
+        <h1>🦴 Bones, Muscles & Joints</h1>
+        <h2>How Your Body Moves</h2>
+        <div class="content">
+            <div class="visual-diagram">🦴💪🔗</div>
+            <div class="bullet-points">
+                <ul>
+                    <li>Learn how bones give your body structure and support</li>
+                    <li>Understand how muscles make movement possible</li>
+                    <li>Discover how joints connect bones together</li>
+                    <li>See how everything works together for movement</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h3>📚 Learning Outcomes</h3>
+                <p><strong>By the end of this presentation, you will be able to:</strong></p>
+                <p>1. Define the composition and main functions of bone</p>
+                <p>2. Describe smooth, skeletal and cardiac muscles</p>
+                <p>3. Explain the sliding filament theory</p>
+                <p>4. Compare different types of joints</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Skeleton Overview -->
+    <div class="slide">
+        <h1>🦴 Your Skeleton - The Framework</h1>
+        <div class="content">
+            <div class="bullet-points">
+                <ul>
+                    <li>Your skeleton has <span class="highlight">206 bones</span> in total</li>
+                    <li>Divided into <span class="highlight">two main parts</span></li>
+                    <li><strong>Axial Skeleton:</strong> The vertical axis of your body</li>
+                    <li><strong>Appendicular Skeleton:</strong> Your limbs and support structures</li>
+                </ul>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 Show Skeleton Parts</button>
+            <div class="definition-content">
+                <h3>Axial Skeleton (80 bones)</h3>
+                <p>• <strong>Head:</strong> Skull (at least 24 bones) - protects your brain</p>
+                <p>• <strong>Neck:</strong> Hyoid bone and cervical vertebrae - supports head and allows movement</p>
+                <p>• <strong>Trunk:</strong> Ribcage and vertebral column - protects heart and lungs</p>
+                
+                <h3>Appendicular Skeleton (126 bones)</h3>
+                <p>• <strong>Upper limbs:</strong> Arms, shoulders, hands</p>
+                <p>• <strong>Lower limbs:</strong> Legs, pelvis, feet</p>
+                <p>• <strong>Femur:</strong> Thigh bone - the largest bone in your body!</p>
+                <p>• <strong>Metatarsals:</strong> The bones in your feet</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>💡 Remember:</strong> You don't need to learn all the bone names - just understand the two main divisions!</p>
+            </div>
+
+            <div class="mcq-section">
+                <div class="mcq-question">❓ Which skeleton part protects your brain and heart?</div>
+                <ul class="mcq-options">
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'The appendicular skeleton is your limbs (arms and legs), not the protective bones.', 'The axial skeleton forms the vertical axis and protects vital organs like the brain (skull) and heart (ribcage).')">A) Appendicular skeleton</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, true, 'Correct! The axial skeleton includes the skull and ribcage which protect the brain and heart.', 'The axial skeleton forms the vertical axis and protects vital organs like the brain (skull) and heart (ribcage).')">B) Axial skeleton</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'The femur is just one bone - the thigh bone. It does not protect the brain or heart.', 'The axial skeleton forms the vertical axis and protects vital organs like the brain (skull) and heart (ribcage).')">C) Femur only</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Metatarsals are bones in your feet. They help you walk, not protect organs.', 'The axial skeleton forms the vertical axis and protects vital organs like the brain (skull) and heart (ribcage).')">D) Metatarsals</li>
+                </ul>
+                <div class="mcq-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Functions of Bone -->
+    <div class="slide">
+        <h1>💪 What Do Bones Do?</h1>
+        <div class="content">
+            <h3>Bones have 5 main jobs in your body:</h3>
+            
+            <div class="bullet-points">
+                <ul>
+                    <li><strong>1. Movement</strong> - Work with muscles to move body parts</li>
+                    <li><strong>2. Support</strong> - Form a rigid frame to hold up your body</li>
+                    <li><strong>3. Protection</strong> - Create hard compartments around soft organs</li>
+                    <li><strong>4. Mineral Storage</strong> - Store calcium, phosphorus and magnesium</li>
+                    <li><strong>5. Blood Cell Formation</strong> - Make new blood cells in bone marrow</li>
+                </ul>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 Explain Each Function</button>
+            <div class="definition-content">
+                <p><strong>Movement:</strong> Bones interact with skeletal muscles. Muscles pull on bones to move body parts like your arms and legs.</p>
+                
+                <p><strong>Support:</strong> Bones create a rigid frame that supports your entire body. They also support and anchor muscles so they can work properly.</p>
+                
+                <p><strong>Protection:</strong> Hard bone forms compartments that enclose and protect soft internal organs. For example, the cranium (skull) protects your brain, and the thoracic cage (ribs) protects your heart and lungs.</p>
+                
+                <p><strong>Mineral Storage:</strong> Bones act as a reservoir (storage place) for important minerals like calcium, phosphorus, and magnesium. Your body can take these minerals from bones when needed.</p>
+                
+                <p><strong>Blood Cell Formation:</strong> Some bones contain bone marrow where new blood cells are made. This includes red blood cells (carry oxygen), white blood cells (fight infection), and platelets (help blood clot).</p>
+            </div>
+
+            <div class="example-box">
+                <h3>🏃 Real Life Example</h3>
+                <p><strong>When you run:</strong></p>
+                <p>• Your leg bones provide the <strong>support</strong> to hold you up</p>
+                <p>• Muscles pull on bones to create <strong>movement</strong></p>
+                <p>• Your ribcage <strong>protects</strong> your heart as it pumps faster</p>
+                <p>• Bones release <strong>calcium</strong> into blood for muscle contraction</p>
+                <p>• Bone marrow makes more <strong>red blood cells</strong> to carry oxygen</p>
+            </div>
+
+            <div class="mcq-section">
+                <div class="mcq-question">❓ Where in your body are new blood cells made?</div>
+                <ul class="mcq-options">
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Muscles help movement but do not make blood cells.', 'Bone marrow inside some bones is where new blood cells are produced.')">A) In the muscles</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, true, 'Correct! Bone marrow inside bones produces red blood cells, white blood cells, and platelets.', 'Bone marrow inside some bones is where new blood cells are produced.')">B) In the bone marrow</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'The heart pumps blood around the body but does not make new blood cells.', 'Bone marrow inside some bones is where new blood cells are produced.')">C) In the heart</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'The brain controls the body but does not make blood cells.', 'Bone marrow inside some bones is where new blood cells are produced.')">D) In the brain</li>
+                </ul>
+                <div class="mcq-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Bone Structure -->
+    <div class="slide">
+        <h1>🔬 Inside a Bone</h1>
+        <div class="content">
+            <h3>Two Types of Bone Tissue:</h3>
+
+            <div class="simple-box">
+                <p><strong>1. Compact Bone</strong> - Hard, solid bone on the outside</p>
+                <p>• Looks solid but has tiny ring structures at microscopic level</p>
+                <p>• Made of bone cells called <span class="highlight">osteoblasts</span></p>
+                <p>• Matrix is 70% minerals (calcium phosphate) + 30% protein (collagen)</p>
+                <p>• Contains blood vessels and nerves inside</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>2. Spongy Bone</strong> - Light, honeycomb structure inside</p>
+                <p>• Has an irregular open network of thin plates</p>
+                <p>• Also called <span class="highlight">trabecular</span> or <span class="highlight">cancellous</span> bone</p>
+                <p>• Minerals arranged in a system of struts (like scaffolding)</p>
+                <p>• Bone marrow fills the spaces between the plates</p>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 Why Two Types?</button>
+            <div class="definition-content">
+                <p><strong>Compact bone</strong> provides strength and protection. It's the hard outer layer you can feel when you touch your shin bone.</p>
+                
+                <p><strong>Spongy bone</strong> is lighter but still strong. The open structure means bones aren't too heavy. The trabeculae (thin plates) are arranged in the direction of stress - like a clever engineering design!</p>
+                
+                <p><strong>Together:</strong> Compact bone on the outside + spongy bone on the inside = bones that are strong but not too heavy to move!</p>
+            </div>
+
+            <div class="example-box">
+                <h3>🦴 Example: The Femur (Thigh Bone)</h3>
+                <p>The femur shows both types of bone clearly:</p>
+                <p>• <strong>Shaft:</strong> Thick compact bone provides strength</p>
+                <p>• <strong>Ends:</strong> Spongy bone reduces weight but stays strong</p>
+                <p>• <strong>Smart design:</strong> Strong enough to support your body weight, light enough to move easily</p>
+                <p>• The trabeculae in spongy bone align with the direction of forces when you walk!</p>
+            </div>
+
+            <div class="diagram-label">
+                <p><strong>🔍 Key Terms to Remember:</strong></p>
+                <p>• <strong>Osteoblasts:</strong> Bone-building cells</p>
+                <p>• <strong>Matrix:</strong> The material surrounding bone cells</p>
+                <p>• <strong>Collagen:</strong> Protein that gives bones flexibility</p>
+                <p>• <strong>Calcium phosphate:</strong> Mineral that makes bones hard</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Bone Composition & Cells -->
+    <div class="slide">
+        <h1>🧱 What Are Bones Made Of?</h1>
+        <div class="content">
+            <h3>Bones are Living Tissue!</h3>
+
+            <div class="bullet-points">
+                <ul>
+                    <li>Bones are <span class="highlight">mineralized connective tissue</span></li>
+                    <li>Mix of <strong>living cells</strong> and <strong>matrix of fibers</strong></li>
+                    <li>Has an outer layer called the <span class="highlight">periosteum</span></li>
+                    <li>Three main types of bone cells do different jobs</li>
+                </ul>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 Show Bone Cell Types</button>
+            <div class="definition-content">
+                <h3>The Periosteum (Outer Layer)</h3>
+                <p>• <strong>Outer layer:</strong> Connective tissue that covers the bone</p>
+                <p>• <strong>Inner layer:</strong> Contains osteoblasts (bone-building cells)</p>
+                
+                <h3>Three Types of Bone Cells:</h3>
+                <p><strong>1. Osteoblasts</strong> - The Builders</p>
+                <p>• Secrete (release) collagen and other matrix components</p>
+                <p>• Build new bone tissue</p>
+                <p>• The new matrix hardens as calcium salts are deposited</p>
+                <p>• Eventually become surrounded by hard matrix → turn into osteocytes</p>
+                
+                <p><strong>2. Osteocytes</strong> - The Maintenance Crew</p>
+                <p>• Mature bone cells trapped in the hard matrix</p>
+                <p>• Maintain the bone tissue</p>
+                
+                <p><strong>3. Osteoclasts</strong> - The Demolition Team</p>
+                <p>• Secrete substances that degrade (break down) bone</p>
+                <p>• Break down old or damaged bone</p>
+                <p>• Work together with osteoblasts to remodel bone</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>🔬 What Makes Bones Strong?</strong></p>
+                <p>• <strong>Collagen</strong> gives bone <span class="highlight">strength</span> and flexibility</p>
+                <p>• <strong>Calcium salts</strong> give bone <span class="highlight">hardness</span></p>
+                <p>• Together they make bones strong but not brittle!</p>
+            </div>
+
+            <div class="example-box">
+                <h3>🏗️ Think of Bones Like a Building</h3>
+                <p><strong>Osteoblasts</strong> = Construction workers building new parts</p>
+                <p><strong>Osteocytes</strong> = Maintenance workers keeping things working</p>
+                <p><strong>Osteoclasts</strong> = Demolition crew removing old parts</p>
+                <p>All three work together to keep your bones healthy and strong!</p>
+            </div>
+
+            <div class="mcq-section">
+                <div class="mcq-question">❓ Which cells BUILD new bone tissue?</div>
+                <ul class="mcq-options">
+                    <li class="mcq-option" onclick="checkAnswer(this, true, 'Correct! Osteoblasts are the bone-building cells that secrete collagen and matrix.', 'Osteoblasts are the bone-building cells.')">A) Osteoblasts</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Osteoclasts break DOWN bone, they do not build it.', 'Osteoblasts are the bone-building cells.')">B) Osteoclasts</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Osteocytes maintain bone but do not build new bone tissue.', 'Osteoblasts are the bone-building cells.')">C) Osteocytes</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Collagen is a protein, not a cell. It provides strength but cells build the bone.', 'Osteoblasts are the bone-building cells.')">D) Collagen</li>
+                </ul>
+                <div class="mcq-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Bone Growth & Development -->
+    <div class="slide">
+        <h1>📏 How Bones Grow</h1>
+        <div class="content">
+            <h3>Bones grow in TWO ways:</h3>
+
+            <div class="simple-box">
+                <p><strong>1. Length - Bones get longer</strong></p>
+                <p>• Happens at <span class="highlight">growth plates</span></p>
+                <p>• Growth plates found between diaphysis (shaft) and epiphysis (end)</p>
+                <p>• Cartilage continuously formed at the plate</p>
+                <p>• Cartilage is converted into bone (called <span class="highlight">ossification</span>)</p>
+                <p>• Process stops when you reach adult age</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>2. Width - Bones get thicker</strong></p>
+                <p>• Called <span class="highlight">appositional growth</span></p>
+                <p>• Osteoblasts in periosteum form compact bone around the OUTSIDE</p>
+                <p>• Osteoclasts in medullary cavity break down bone on the INSIDE</p>
+                <p>• Both processes together increase bone diameter</p>
+                <p>• Prevents bone from becoming too heavy</p>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 Explain Ossification</button>
+            <div class="definition-content">
+                <p><strong>Ossification</strong> means turning cartilage into bone.</p>
+                
+                <p><strong>How it works:</strong></p>
+                <p>1. You start with cartilage (soft, flexible tissue)</p>
+                <p>2. Osteoblasts deposit minerals (calcium) into the cartilage</p>
+                <p>3. The cartilage hardens and becomes bone</p>
+                <p>4. This process continues at growth plates until you stop growing</p>
+                
+                <p><strong>Why it stops:</strong> When you reach adult age (around 18-25 years), the growth plates close and ossification stops. That's why adults don't get taller!</p>
+            </div>
+
+            <div class="example-box">
+                <h3>👶 From Baby to Adult</h3>
+                <p><strong>Babies:</strong> Born with mostly cartilage, very flexible bones</p>
+                <p><strong>Children:</strong> Growth plates are open, bones actively growing longer and thicker</p>
+                <p><strong>Teenagers:</strong> Rapid growth spurts as ossification speeds up</p>
+                <p><strong>Adults:</strong> Growth plates close, bones stop getting longer (but can still remodel and repair!)</p>
+            </div>
+
+            <div class="diagram-label">
+                <p><strong>📍 Key Terms:</strong></p>
+                <p>• <strong>Diaphysis:</strong> The shaft (long middle part) of the bone</p>
+                <p>• <strong>Epiphysis:</strong> The end parts of the bone</p>
+                <p>• <strong>Growth plate:</strong> Area of cartilage where bone grows longer</p>
+                <p>• <strong>Medullary cavity:</strong> The hollow space inside the bone shaft</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Bone Remodeling -->
+    <div class="slide">
+        <h1>♻️ Bones Are Always Changing!</h1>
+        <div class="content">
+            <h3>Bone Remodeling - Constant Turnover</h3>
+
+            <div class="bullet-points">
+                <ul>
+                    <li>Bones are <span class="highlight">constantly remodeling</span> throughout your life</li>
+                    <li>Calcium is always entering and leaving bones</li>
+                    <li>This keeps bones resilient and maintains calcium balance</li>
+                    <li>Even after you stop growing, bones continue to change!</li>
+                </ul>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 How Remodeling Works</button>
+            <div class="definition-content">
+                <h3>The Remodeling Process:</h3>
+                <p><strong>Calcium is deposited</strong> when osteoblasts form new bone</p>
+                <p><strong>Calcium leaves</strong> when osteoclasts break down the matrix of bone</p>
+                
+                <p><strong>Why is this important?</strong></p>
+                <p>1. Repairs damage - broken bones can heal</p>
+                <p>2. Keeps bones resilient - prevents them becoming brittle</p>
+                <p>3. Maintains calcium homeostasis in the whole body</p>
+                <p>4. Bones adapt to stress - get stronger with exercise!</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>⚖️ Calcium Homeostasis</strong></p>
+                <p>Calcium phosphate homeostasis is achieved through exchanges of Ca²⁺ and PO₄³⁻ ions between bone and blood.</p>
+                <p>• If dietary calcium is LOW → Ca²⁺ removed from bone and added to blood</p>
+                <p>• When dietary calcium restored to normal → it's deposited back in bone</p>
+                <p>• Calcium needed for nerve and muscle activity!</p>
+            </div>
+
+            <div class="example-box">
+                <h3>💪 Exercise and Bones</h3>
+                <p><strong>Weight-bearing exercise</strong> (like running, jumping) puts stress on bones:</p>
+                <p>1. Bones detect the stress</p>
+                <p>2. Osteoblasts become more active</p>
+                <p>3. New bone is deposited where needed</p>
+                <p>4. Bones become stronger and denser!</p>
+                <p><strong>This is why athletes have stronger bones than people who don't exercise.</strong></p>
+            </div>
+
+            <div class="mcq-section">
+                <div class="mcq-question">❓ What happens to bone calcium when you don't eat enough calcium in your diet?</div>
+                <ul class="mcq-options">
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'No - the opposite happens. Calcium leaves the bones to maintain blood calcium levels.', 'When dietary calcium is low, calcium is removed from bones and added to the blood to maintain normal levels.')">A) More calcium is deposited in bones</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, true, 'Correct! Calcium is removed from bones to keep blood calcium at normal levels for nerve and muscle function.', 'When dietary calcium is low, calcium is removed from bones and added to the blood to maintain normal levels.')">B) Calcium is removed from bones to maintain blood levels</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Bones are always remodeling - they do not stop changing.', 'When dietary calcium is low, calcium is removed from bones and added to the blood to maintain normal levels.')">C) Bones stop remodeling</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Osteoblasts build bone but do not stop working - they work less when calcium is low.', 'When dietary calcium is low, calcium is removed from bones and added to the blood to maintain normal levels.')">D) Osteoblasts stop working</li>
+                </ul>
+                <div class="mcq-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Introduction to Joints -->
+    <div class="slide">
+        <h1>🔗 Joints - Connecting Bones</h1>
+        <div class="content">
+            <div class="visual-diagram">🦴➕🦴=🔗</div>
+
+            <div class="bullet-points">
+                <ul>
+                    <li><strong>Joints</strong> are areas of contact or near contact between bones</li>
+                    <li>All joints have <span class="highlight">connective tissue</span> that bridges the gap</li>
+                    <li>There are <strong>THREE main types</strong> of joints</li>
+                    <li>Different types allow different amounts of movement</li>
+                </ul>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 Show Joint Types</button>
+            <div class="definition-content">
+                <h3>Three Types of Joints:</h3>
+                <p><strong>1. Fibrous Joints</strong></p>
+                <p>• Usually do NOT allow movement</p>
+                <p>• Bones united by fibrous connective tissue</p>
+                <p>• Example: Skull bones, teeth in sockets</p>
+                
+                <p><strong>2. Cartilaginous Joints</strong></p>
+                <p>• Allow only SLIGHT movement</p>
+                <p>• Cartilage fills the space between bones</p>
+                <p>• Example: Between vertebrae (spine), some ribs</p>
+                
+                <p><strong>3. Synovial Joints</strong></p>
+                <p>• Most common type</p>
+                <p>• Allow FREE movement</p>
+                <p>• Example: Knee, elbow, shoulder, hip</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>🔧 Connective Tissues in Joints:</strong></p>
+                <p>• <strong>Ligaments:</strong> Flexible bands that connect bone to bone</p>
+                <p>• <strong>Cartilage:</strong> Resilient, semi-rigid support tissue</p>
+                <p>• <strong>Tendons:</strong> Connect muscle to bone</p>
+            </div>
+
+            <div class="example-box">
+                <h3>🎯 Why Different Joint Types?</h3>
+                <p><strong>Your skull needs NO movement</strong> → Fibrous joints protect your brain</p>
+                <p><strong>Your spine needs SOME movement</strong> → Cartilaginous joints allow bending</p>
+                <p><strong>Your knee needs LOTS of movement</strong> → Synovial joint allows walking, running, jumping!</p>
+                <p>Each type of joint is designed for its job!</p>
+            </div>
+
+            <div class="mcq-section">
+                <div class="mcq-question">❓ Which type of joint allows the MOST movement?</div>
+                <ul class="mcq-options">
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Fibrous joints usually do NOT allow movement - they are fixed.', 'Synovial joints allow free movement - the most of any joint type.')">A) Fibrous joints</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Cartilaginous joints allow only SLIGHT movement, not the most.', 'Synovial joints allow free movement - the most of any joint type.')">B) Cartilaginous joints</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, true, 'Correct! Synovial joints allow free movement - like your knee, elbow, and shoulder.', 'Synovial joints allow free movement - the most of any joint type.')">C) Synovial joints</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Ligaments are connective tissue, not a type of joint.', 'Synovial joints allow free movement - the most of any joint type.')">D) Ligaments</li>
+                </ul>
+                <div class="mcq-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Synovial Joints -->
+    <div class="slide">
+        <h1>🦵 Synovial Joints - Free Movement!</h1>
+        <div class="content">
+            <h3>Structure of Synovial Joints:</h3>
+
+            <div class="bullet-points">
+                <ul>
+                    <li>Adjoining bones are <span class="highlight">separated by a cavity</span></li>
+                    <li>Bone ends are covered in <span class="highlight">cartilage</span></li>
+                    <li>Stabilised by <span class="highlight">ligaments</span></li>
+                    <li>Cavity filled with <span class="highlight">synovial fluid</span> - acts as lubricant</li>
+                    <li>Allow movement - extent depends on other properties of the joint</li>
+                </ul>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 Explain Each Part</button>
+            <div class="definition-content">
+                <p><strong>Joint Cavity:</strong> A space between the bones filled with synovial fluid</p>
+                
+                <p><strong>Articular Cartilage:</strong> Smooth cartilage covering the bone ends. Reduces friction and absorbs shock.</p>
+                
+                <p><strong>Ligaments:</strong> Tough, flexible bands that hold bones together and stabilize the joint. Connect bone to bone.</p>
+                
+                <p><strong>Synovial Fluid:</strong> Thick, slippery fluid that lubricates the joint like oil in a machine. Allows smooth, pain-free movement.</p>
+                
+                <p><strong>Synovial Membrane:</strong> Lines the joint cavity and produces synovial fluid.</p>
+                
+                <p><strong>Fibrous Joint Capsule:</strong> Tough outer layer that surrounds and protects the joint.</p>
+            </div>
+
+            <div class="example-box">
+                <h3>🏀 Example: Your Knee Joint</h3>
+                <p>Your knee is a synovial joint:</p>
+                <p>• <strong>Joint cavity:</strong> Space between femur (thigh) and tibia (shin)</p>
+                <p>• <strong>Cartilage:</strong> Cushions the bone ends</p>
+                <p>• <strong>Ligaments:</strong> Like the ACL and MCL - hold knee stable</p>
+                <p>• <strong>Synovial fluid:</strong> Keeps movement smooth</p>
+                <p>• <strong>Result:</strong> You can walk, run, jump, and kick!</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>💡 Why Synovial Fluid Matters:</strong></p>
+                <p>Without synovial fluid, bones would grind against each other causing:</p>
+                <p>• Pain when moving</p>
+                <p>• Damage to cartilage</p>
+                <p>• Difficulty moving the joint</p>
+                <p>This is what happens in arthritis - the synovial fluid or cartilage is damaged!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Types of Synovial Joints -->
+    <div class="slide">
+        <h1>🔄 Different Synovial Joints Move Differently</h1>
+        <div class="content">
+            <h3>Three Main Types You Need to Know:</h3>
+
+            <div class="simple-box">
+                <p><strong>1. Ball-and-Socket Joints</strong></p>
+                <p>• Round end of one bone fits into cup of another</p>
+                <p>• Allow movement in ALL directions</p>
+                <p>• Examples: <span class="highlight">Shoulder and Hip</span></p>
+                <p>• Most versatile type of joint!</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>2. Hinge Joints</strong></p>
+                <p>• Permit movement in a SINGLE plane</p>
+                <p>• Simple flexing (bending) and extending (straightening)</p>
+                <p>• Examples: <span class="highlight">Elbow and Knee</span></p>
+                <p>• Like a door hinge - only opens one way!</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>3. Pivot Joints</strong></p>
+                <p>• Allow ROTATION</p>
+                <p>• One bone rotates around another</p>
+                <p>• Example: <span class="highlight">Elbow (radius and ulna)</span></p>
+                <p>• Lets you turn your hand palm up or palm down!</p>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 Show More Joint Types</button>
+            <div class="definition-content">
+                <p>There are actually 6 types of synovial joints total:</p>
+                <p><strong>4. Gliding joints:</strong> Flat surfaces slide over each other (wrist, ankle)</p>
+                <p><strong>5. Saddle joints:</strong> Both surfaces are saddle-shaped (thumb)</p>
+                <p><strong>6. Ellipsoid joints:</strong> Oval-shaped end fits into oval cavity (wrist)</p>
+                <p>But for now, focus on the first three - they're the most important!</p>
+            </div>
+
+            <div class="example-box">
+                <h3>🎾 Real Life Movements</h3>
+                <p><strong>Ball-and-Socket (Shoulder):</strong> Lets you throw a ball in any direction, swim, do arm circles</p>
+                <p><strong>Hinge (Elbow):</strong> Lets you bend your arm to lift things, but can't twist at the elbow</p>
+                <p><strong>Pivot (Forearm):</strong> Lets you turn a doorknob, use a screwdriver</p>
+            </div>
+
+            <div class="mcq-section">
+                <div class="mcq-question">❓ Which joint type gives you the MOST versatility (movement in all directions)?</div>
+                <ul class="mcq-options">
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Hinge joints only move in one plane - like bending your elbow.', 'Ball-and-socket joints allow movement in all directions - the most versatile type.')">A) Hinge joint</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, true, 'Correct! Ball-and-socket joints like the shoulder and hip allow movement in all directions.', 'Ball-and-socket joints allow movement in all directions - the most versatile type.')">B) Ball-and-socket joint</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Pivot joints allow rotation but not movement in all directions.', 'Ball-and-socket joints allow movement in all directions - the most versatile type.')">C) Pivot joint</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Fibrous joints do not allow movement at all.', 'Ball-and-socket joints allow movement in all directions - the most versatile type.')">D) Fibrous joint</li>
+                </ul>
+                <div class="mcq-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Other Joint Types -->
+    <div class="slide">
+        <h1>🔗 Cartilaginous & Fibrous Joints</h1>
+        <div class="content">
+            <h3>Cartilaginous Joints - Slight Movement</h3>
+
+            <div class="simple-box">
+                <p>• Cartilage fills the space between the bones</p>
+                <p>• Only <span class="highlight">slight movement</span> allowed</p>
+                <p>• Important for flexibility with stability</p>
+                <p>• <strong>Examples:</strong> Between vertebrae (intervertebral discs), some ribs</p>
+            </div>
+
+            <div class="example-box">
+                <h3>🧘 Your Spine</h3>
+                <p>Between each vertebra (bone in your spine) is a cartilaginous joint:</p>
+                <p>• Called an <strong>intervertebral disc</strong></p>
+                <p>• Acts like a cushion between bones</p>
+                <p>• Each disc allows only SLIGHT movement</p>
+                <p>• But all together = your spine can bend and twist!</p>
+                <p>• Provides flexibility while protecting your spinal cord</p>
+            </div>
+
+            <h3>Fibrous Joints - No Movement</h3>
+
+            <div class="simple-box">
+                <p>• Bones united by <span class="highlight">fibrous connective tissue</span></p>
+                <p>• <strong>No movement</strong> allowed</p>
+                <p>• Provide strength and protection</p>
+                <p>• <strong>Examples:</strong> Adult skull bones (sutures), teeth in sockets</p>
+            </div>
+
+            <div class="example-box">
+                <h3>💀 Your Skull</h3>
+                <p>The bones in your skull are joined by fibrous joints called sutures:</p>
+                <p>• Look like zigzag lines on a skull</p>
+                <p>• Hold skull bones tightly together</p>
+                <p>• NO movement - keeps your brain protected!</p>
+                <p>• In babies, these joints are not fully fused (soft spots) - allows head to grow</p>
+            </div>
+
+            <div class="mcq-section">
+                <div class="mcq-question">❓ Why are the joints in your skull fibrous (no movement) instead of synovial (free movement)?</div>
+                <ul class="mcq-options">
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Movement or no movement is not about making bones lighter.', 'Fibrous joints in the skull prevent movement to protect the brain - protection is more important than movement here.')">A) To make the skull lighter</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, true, 'Correct! The skull needs to protect the brain - movement would compromise this protection.', 'Fibrous joints in the skull prevent movement to protect the brain - protection is more important than movement here.')">B) To protect the brain - movement would be dangerous</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Blood supply is not the reason for joint type.', 'Fibrous joints in the skull prevent movement to protect the brain - protection is more important than movement here.')">C) To increase blood supply</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Fibrous joints are easier to make during development but this is not the main reason.', 'Fibrous joints in the skull prevent movement to protect the brain - protection is more important than movement here.')">D) Because they are easier to form</li>
+                </ul>
+                <div class="mcq-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: Introduction to Muscles -->
+    <div class="slide">
+        <h1>💪 Muscles - The Movement Makers</h1>
+        <div class="content">
+            <div class="visual-diagram">💪🔥⚡</div>
+
+            <h3>Three Types of Muscle in Your Body:</h3>
+
+            <div class="bullet-points">
+                <ul>
+                    <li><strong>Skeletal Muscle</strong> - Controlled by nervous system, voluntary</li>
+                    <li><strong>Cardiac Muscle</strong> - Heart only, involuntary</li>
+                    <li><strong>Smooth Muscle</strong> - Internal organs, involuntary</li>
+                </ul>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 Compare Muscle Types</button>
+            <div class="definition-content">
+                <h3>Skeletal Muscle</h3>
+                <p>• Controlled by the nervous system</p>
+                <p>• Under <strong>voluntary control</strong> - you decide when to move</p>
+                <p>• Majority of muscle in your body</p>
+                <p>• Attach to and pull on bones to move body parts</p>
+                <p>• Example: Biceps, quadriceps, abdominals</p>
+                
+                <h3>Cardiac Muscle</h3>
+                <p>• Found ONLY in the heart</p>
+                <p>• Under <strong>involuntary, autonomic control</strong> - works automatically</p>
+                <p>• Contracts rhythmically to pump blood</p>
+                <p>• Never gets tired - beats 100,000 times per day!</p>
+                
+                <h3>Smooth Muscle</h3>
+                <p>• Under <strong>involuntary, autonomic control</strong></p>
+                <p>• Controls function of many tissues</p>
+                <p>• Examples: Blood vessels, gastrointestinal tract, airways</p>
+                <p>• Maintains sustained contractions</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>🎯 Voluntary vs Involuntary:</strong></p>
+                <p>• <strong>Voluntary:</strong> YOU control it (like moving your arm)</p>
+                <p>• <strong>Involuntary:</strong> Works AUTOMATICALLY (like your heartbeat)</p>
+            </div>
+
+            <div class="example-box">
+                <h3>🏃 When You Exercise</h3>
+                <p><strong>Skeletal muscles:</strong> You control your legs to run (voluntary)</p>
+                <p><strong>Cardiac muscle:</strong> Your heart beats faster automatically (involuntary)</p>
+                <p><strong>Smooth muscle:</strong> Blood vessels adjust automatically to deliver more oxygen (involuntary)</p>
+                <p>All three types work together even though you only control one!</p>
+            </div>
+
+            <div class="mcq-section">
+                <div class="mcq-question">❓ Which muscle type can you consciously control?</div>
+                <ul class="mcq-options">
+                    <li class="mcq-option" onclick="checkAnswer(this, true, 'Correct! Skeletal muscle is under voluntary control - you decide when to contract it.', 'Skeletal muscle is the only muscle type under voluntary control.')">A) Skeletal muscle</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Cardiac muscle works automatically - you cannot consciously control your heartbeat.', 'Skeletal muscle is the only muscle type under voluntary control.')">B) Cardiac muscle</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Smooth muscle is involuntary - works automatically in organs.', 'Skeletal muscle is the only muscle type under voluntary control.')">C) Smooth muscle</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Both cardiac and smooth are involuntary - only skeletal is voluntary.', 'Skeletal muscle is the only muscle type under voluntary control.')">D) Both cardiac and smooth</li>
+                </ul>
+                <div class="mcq-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 13: Skeletal Muscle Structure -->
+    <div class="slide">
+        <h1>🔬 Inside Skeletal Muscle</h1>
+        <div class="content">
+            <h3>Skeletal Muscle Structure - From Big to Small:</h3>
+
+            <div class="simple-box">
+                <p><strong>Muscle</strong> (whole muscle you can see)</p>
+                <p>↓ made of</p>
+                <p><strong>Fascicles</strong> (bundles)</p>
+                <p>↓ made of</p>
+                <p><strong>Muscle Fibres</strong> (muscle cells)</p>
+                <p>↓ contain</p>
+                <p><strong>Myofibrils</strong> (bundles inside cells)</p>
+                <p>↓ made of</p>
+                <p><strong>Myofilaments</strong> (actin and myosin)</p>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 Explain Each Level</button>
+            <div class="definition-content">
+                <p><strong>Muscle Fibre (Cell):</strong></p>
+                <p>• Long, thin, and multinucleate (many nuclei)</p>
+                <p>• Nuclei at the periphery (edge) of the cell</p>
+                <p>• One fibre does NOT extend the entire length of muscle</p>
+                <p>• Contains bundles of myofibrils</p>
+                
+                <p><strong>Myofibrils:</strong></p>
+                <p>• Long strands inside muscle fibres</p>
+                <p>• Contain the contractile proteins (actin and myosin)</p>
+                <p>• Give skeletal muscle its striped appearance</p>
+                
+                <p><strong>Fascicles:</strong></p>
+                <p>• Lots of muscle fibres bundled together</p>
+                <p>• Wrapped in connective tissue</p>
+                <p>• Blood vessels run through the connective tissue</p>
+                
+                <p><strong>Whole Muscle:</strong></p>
+                <p>• Many fascicles together form the complete muscle</p>
+                <p>• Supported by connective tissue throughout</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>🎨 Striations - The Striped Pattern:</strong></p>
+                <p>Skeletal and cardiac muscles have a repeating pattern of cross-bands:</p>
+                <p>• Dark and light striations (stripes)</p>
+                <p>• Due to arrangement of contractile myofilaments</p>
+                <p>• This pattern is what makes them "striated" muscle</p>
+            </div>
+
+            <div class="example-box">
+                <h3>🍝 Think of Muscle Like Spaghetti</h3>
+                <p><strong>A whole bundle of spaghetti</strong> = The muscle</p>
+                <p><strong>A handful of spaghetti strands</strong> = A fascicle</p>
+                <p><strong>One spaghetti strand</strong> = A muscle fibre (cell)</p>
+                <p><strong>Thin threads inside the spaghetti</strong> = Myofibrils</p>
+                <p><strong>Even tinier threads</strong> = Myofilaments (actin and myosin)</p>
+            </div>
+
+            <div class="diagram-label">
+                <p><strong>📍 Key Terms to Remember:</strong></p>
+                <p>• <strong>Striated:</strong> Having a striped pattern</p>
+                <p>• <strong>Myofibril:</strong> Contractile structure inside muscle fibre</p>
+                <p>• <strong>Actin and Myosin:</strong> The proteins that make muscles contract</p>
+                <p>• <strong>Connective tissue:</strong> Supports and connects muscle parts</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 14: Cardiac & Smooth Muscle -->
+    <div class="slide">
+        <h1>❤️ Cardiac & Smooth Muscle</h1>
+        <div class="content">
+            <h3>Cardiac Muscle - Your Heart</h3>
+
+            <div class="simple-box">
+                <p><strong>Structure:</strong></p>
+                <p>• Cells joined end to end to form fibres</p>
+                <p>• Connected by <span class="highlight">intercalated discs</span> (special junctions)</p>
+                <p>• Has striations like skeletal muscle</p>
+                <p>• Contains lots of mitochondria (for energy)</p>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 What Are Intercalated Discs?</button>
+            <div class="definition-content">
+                <p><strong>Intercalated discs</strong> are specialist junctions between cardiac muscle cells:</p>
+                <p>• Allow the spread of electrical signal for contraction</p>
+                <p>• Provide mechanical adhesion (hold cells together)</p>
+                <p>• Make all heart muscle cells contract together as one unit</p>
+                <p>• This is why your whole heart beats in a coordinated way!</p>
+                
+                <p><strong>Also contains:</strong></p>
+                <p>• Numerous myofibrils (for contraction)</p>
+                <p>• Plenty of mitochondria (for ATP production - energy)</p>
+                <p>• Sarcoplasmic reticulum (stores calcium)</p>
+            </div>
+
+            <h3>Smooth Muscle - Internal Organs</h3>
+
+            <div class="simple-box">
+                <p><strong>Structure:</strong></p>
+                <p>• Relatively small cells with central nucleus</p>
+                <p>• Actin and myosin <span class="highlight">irregularly arranged</span></p>
+                <p>• NO sarcomeres or Z-lines → <strong>no striations!</strong></p>
+                <p>• Each cell surrounded by basement membrane</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>Function:</strong></p>
+                <p>• Found in hollow tubes (gut, blood vessels)</p>
+                <p>• Can maintain sustained contraction</p>
+                <p>• Slow, partial contraction</p>
+                <p>• Can secrete extracellular matrix components</p>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 How Smooth Muscle Contracts</button>
+            <div class="definition-content">
+                <p>Smooth muscle contracts in response to many signals:</p>
+                <p>• Hormones</p>
+                <p>• Stretch</p>
+                <p>• Nerve signals</p>
+                
+                <p><strong>Two types of contraction:</strong></p>
+                <p><strong>1. Single unit:</strong> Collection of cells act as one unit</p>
+                <p>• Found in: GI tract, uterus</p>
+                <p>• All cells contract together</p>
+                
+                <p><strong>2. Multi unit:</strong> Each cell contracts individually</p>
+                <p>• Found in: Hair follicles, iris of eye</p>
+                <p>• More precise control</p>
+            </div>
+
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Skeletal</th>
+                    <th>Cardiac</th>
+                    <th>Smooth</th>
+                </tr>
+                <tr>
+                    <td><strong>Striations</strong></td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td><strong>Control</strong></td>
+                    <td>Voluntary</td>
+                    <td>Involuntary</td>
+                    <td>Involuntary</td>
+                </tr>
+                <tr>
+                    <td><strong>Location</strong></td>
+                    <td>Attached to bones</td>
+                    <td>Heart only</td>
+                    <td>Internal organs</td>
+                </tr>
+                <tr>
+                    <td><strong>Contraction</strong></td>
+                    <td>Rapid, short</td>
+                    <td>Intermediate</td>
+                    <td>Slow, sustained</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Slide 15: Motor Units & Muscle Fibers -->
+    <div class="slide">
+        <h1>⚡ Motor Units - Controlling Muscle</h1>
+        <div class="content">
+            <h3>What is a Motor Unit?</h3>
+
+            <div class="simple-box">
+                <p>A <span class="highlight">motor unit</span> consists of:</p>
+                <p>• ONE motor neuron (nerve cell)</p>
+                <p>• ALL the muscle fibres it controls</p>
+                <p>• Makes all those fibres act as a <strong>single unit</strong></p>
+            </div>
+
+            <div class="bullet-points">
+                <ul>
+                    <li>Motor units may have just <strong>one muscle fibre</strong></li>
+                    <li>OR up to <strong>hundreds of muscle fibres</strong></li>
+                    <li>The strength of contraction depends on how many motor units are activated</li>
+                    <li>More motor units = stronger contraction!</li>
+                </ul>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 How Motor Units Work</button>
+            <div class="definition-content">
+                <p><strong>The Neuromuscular Junction:</strong></p>
+                <p>• The connection between a motor neuron and muscle fibres</p>
+                <p>• Each muscle fibre has one neuromuscular junction</p>
+                <p>• When the neuron sends a signal, ALL fibres in that motor unit contract together</p>
+                
+                <p><strong>Controlling Force:</strong></p>
+                <p>• Light movement = activate a few motor units</p>
+                <p>• Strong movement = activate many motor units</p>
+                <p>• Your brain controls how many motor units to activate</p>
+            </div>
+
+            <h3>Muscle Fibre Types:</h3>
+
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Slow-Twitch (Type I)</th>
+                    <th>Fast-Twitch (Type II)</th>
+                </tr>
+                <tr>
+                    <td><strong>Work Type</strong></td>
+                    <td>Stamina</td>
+                    <td>Strength</td>
+                </tr>
+                <tr>
+                    <td><strong>Activity</strong></td>
+                    <td>Endurance</td>
+                    <td>Rapid movements (speed)</td>
+                </tr>
+                <tr>
+                    <td><strong>Athlete Type</strong></td>
+                    <td>Marathon runners</td>
+                    <td>Sprinters</td>
+                </tr>
+                <tr>
+                    <td><strong>Respiration</strong></td>
+                    <td>Aerobic</td>
+                    <td>Anaerobic</td>
+                </tr>
+                <tr>
+                    <td><strong>Blood Supply</strong></td>
+                    <td>Many blood vessels</td>
+                    <td>Fewer blood vessels</td>
+                </tr>
+                <tr>
+                    <td><strong>Mitochondria</strong></td>
+                    <td>More mitochondria</td>
+                    <td>Less mitochondria</td>
+                </tr>
+                <tr>
+                    <td><strong>Myoglobin</strong></td>
+                    <td>More myoglobin</td>
+                    <td>Less myoglobin</td>
+                </tr>
+            </table>
+
+            <div class="example-box">
+                <h3>🏃 Athletes and Muscle Fibres</h3>
+                <p><strong>Marathon runner:</strong> Needs slow-twitch fibres for endurance</p>
+                <p>• Lots of mitochondria for aerobic respiration</p>
+                <p>• Good blood supply for oxygen delivery</p>
+                <p>• Can work for hours without tiring</p>
+                
+                <p><strong>Sprinter:</strong> Needs fast-twitch fibres for power</p>
+                <p>• Fewer mitochondria - relies on anaerobic respiration</p>
+                <p>• Produces lots of force quickly</p>
+                <p>• Gets tired quickly but very powerful!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 16: Sarcomere Structure -->
+    <div class="slide">
+        <h1>🔬 The Sarcomere - Muscle's Smallest Unit</h1>
+        <div class="content">
+            <div class="visual-diagram">🧬</div>
+
+            <div class="simple-box">
+                <p>The <span class="highlight">sarcomere</span> is:</p>
+                <p>• The region between two Z lines</p>
+                <p>• The <strong>functional unit</strong> of muscle contraction</p>
+                <p>• Where the actual contraction happens!</p>
+            </div>
+
+            <h3>Parts of a Sarcomere:</h3>
+
+            <div class="bullet-points">
+                <ul>
+                    <li><strong>Z line (Z disc):</strong> Dark, narrow lines that mark the ends</li>
+                    <li><strong>I band:</strong> Light band - contains only thin filaments (actin)</li>
+                    <li><strong>A band:</strong> Dark band - contains thick filaments (myosin)</li>
+                    <li><strong>H zone:</strong> Lighter area in middle of A band - only thick filaments</li>
+                    <li><strong>M line:</strong> Line in the very center of the sarcomere</li>
+                </ul>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 Explain Filaments</button>
+            <div class="definition-content">
+                <p><strong>Myofibrils are composed of two kinds of filaments:</strong></p>
+                
+                <p><strong>Thin Filaments (Actin):</strong></p>
+                <p>• Made mostly of the protein actin</p>
+                <p>• Also has tropomyosin and troponin complex</p>
+                <p>• Attached to Z lines</p>
+                <p>• These are the filaments that SLIDE</p>
+                
+                <p><strong>Thick Filaments (Myosin):</strong></p>
+                <p>• Made mostly of the protein myosin</p>
+                <p>• Have "heads" that stick out</p>
+                <p>• These heads pull on actin to create contraction</p>
+                
+                <p><strong>How it works:</strong></p>
+                <p>A sarcomere contracts when its thin filaments (actin) slide across its thick filaments (myosin)!</p>
+            </div>
+
+            <div class="diagram-label">
+                <p><strong>🔍 What Happens During Contraction:</strong></p>
+                <p>• Z lines move CLOSER together</p>
+                <p>• I band gets SHORTER (thin filaments slide in)</p>
+                <p>• H zone gets SHORTER (or disappears)</p>
+                <p>• A band stays the SAME WIDTH</p>
+                <p>• Overall sarcomere gets SHORTER!</p>
+            </div>
+
+            <div class="example-box">
+                <h3>📏 Measuring Contraction</h3>
+                <p><strong>Relaxed sarcomere:</strong> Might be 2.5 micrometers long</p>
+                <p><strong>Contracted sarcomere:</strong> Might shorten to 1.5 micrometers</p>
+                <p><strong>Result:</strong> The whole muscle gets shorter!</p>
+                <p>Thousands of sarcomeres shortening together = muscle contraction you can see!</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>💡 Remember:</strong></p>
+                <p>• Thin filaments = <strong>Actin</strong></p>
+                <p>• Thick filaments = <strong>Myosin</strong></p>
+                <p>• Myosin heads pull actin = <strong>Contraction</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 17: Sliding Filament Theory Part 1 -->
+    <div class="slide">
+        <h1>🎬 Sliding Filament Theory - How Muscles Contract</h1>
+        <div class="content">
+            <h3>The Process Step-by-Step:</h3>
+
+            <div class="simple-box">
+                <p><strong>Step 1: ATP Binds to Myosin</strong></p>
+                <p>• ATP molecule binds to a myosin head</p>
+                <p>• This releases myosin from the actin filament</p>
+                <p>• Myosin head is now free</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>Step 2: ATP Breaks Down</strong></p>
+                <p>• ATP → ADP + P (phosphate)</p>
+                <p>• Energy released "cocks" the myosin head</p>
+                <p>• Myosin head moves to high-energy position</p>
+                <p>• Ready to pull!</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>Step 3: Myosin Binds to Actin</strong></p>
+                <p>• Myosin head attaches to actin binding site</p>
+                <p>• Forms an actin-myosin cross-bridge</p>
+                <p>• Now locked together</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>Step 4: Power Stroke!</strong></p>
+                <p>• Myosin head flexes (bends)</p>
+                <p>• Pulls the actin filament along</p>
+                <p>• ADP is released from myosin head</p>
+                <p>• This is the actual contraction!</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>Step 5: Repeat!</strong></p>
+                <p>• New ATP binds to myosin head</p>
+                <p>• Cycle starts again</p>
+                <p>• As long as ATP available, process continues</p>
+                <p>• Muscle stays contracted!</p>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 What About Calcium?</button>
+            <div class="definition-content">
+                <p><strong>The role of Calcium (Ca²⁺):</strong></p>
+                
+                <p>Normally, binding sites on actin are BLOCKED by tropomyosin.</p>
+                
+                <p><strong>When calcium enters the muscle:</strong></p>
+                <p>1. Ca²⁺ ions bind to troponin (on the thin filament)</p>
+                <p>2. This causes troponin to change shape</p>
+                <p>3. Troponin pulls on tropomyosin</p>
+                <p>4. Tropomyosin moves away from binding sites</p>
+                <p>5. Now myosin heads CAN attach to actin!</p>
+                
+                <p><strong>Without calcium:</strong> Tropomyosin blocks binding sites → no contraction</p>
+                <p><strong>With calcium:</strong> Binding sites exposed → contraction can happen!</p>
+            </div>
+
+            <div class="example-box">
+                <h3>🔁 The Cycle in Simple Terms</h3>
+                <p>1. ATP comes → myosin lets go of actin</p>
+                <p>2. ATP breaks down → myosin gets energized</p>
+                <p>3. Myosin grabs actin → forms cross-bridge</p>
+                <p>4. Myosin pulls actin → POWER STROKE!</p>
+                <p>5. Repeat hundreds of times per second!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 18: Neuromuscular Junction -->
+    <div class="slide">
+        <h1>🔌 Neuromuscular Junction - The Signal</h1>
+        <div class="content">
+            <h3>How Does the Brain Tell Muscles to Contract?</h3>
+
+            <div class="simple-box">
+                <p>The <span class="highlight">neuromuscular junction</span> is where:</p>
+                <p>• A motor neuron (nerve) meets a muscle fibre</p>
+                <p>• The signal jumps from nerve to muscle</p>
+                <p>• Uses a chemical messenger called <strong>acetylcholine</strong></p>
+            </div>
+
+            <h3>Step-by-Step Process:</h3>
+
+            <div class="bullet-points">
+                <ul>
+                    <li><strong>1.</strong> Action potential (electrical signal) arrives at neuron ending</li>
+                    <li><strong>2.</strong> Calcium (Ca²⁺) channels open in the neuron</li>
+                    <li><strong>3.</strong> Ca²⁺ enters → triggers vesicles to fuse with membrane</li>
+                    <li><strong>4.</strong> Acetylcholine released into synaptic cleft (gap)</li>
+                    <li><strong>5.</strong> Acetylcholine diffuses across gap</li>
+                    <li><strong>6.</strong> Binds to receptors on muscle (sarcolemma)</li>
+                    <li><strong>7.</strong> Sodium (Na⁺) channels open → muscle depolarizes</li>
+                    <li><strong>8.</strong> Signal spreads through T-tubules into muscle</li>
+                </ul>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 What Happens Next?</button>
+            <div class="definition-content">
+                <p><strong>After depolarization:</strong></p>
+                
+                <p><strong>1. Signal travels through T-tubules</strong></p>
+                <p>• T-tubules are tubes that go deep into the muscle fibre</p>
+                <p>• They connect to the sarcoplasmic reticulum (SR)</p>
+                
+                <p><strong>2. Sarcoplasmic Reticulum releases Ca²⁺</strong></p>
+                <p>• SR stores calcium ions</p>
+                <p>• When signal arrives, Ca²⁺ channels open</p>
+                <p>• Calcium floods into the sarcoplasm (muscle cell cytoplasm)</p>
+                
+                <p><strong>3. Calcium triggers contraction</strong></p>
+                <p>• Ca²⁺ binds to troponin</p>
+                <p>• Exposes binding sites on actin</p>
+                <p>• NOW sliding filament mechanism can begin!</p>
+                
+                <p><strong>4. Cleanup:</strong></p>
+                <p>• Acetylcholinesterase (enzyme) breaks down acetylcholine</p>
+                <p>• Prevents continuous stimulation</p>
+                <p>• Ca²⁺ pumped back into SR</p>
+                <p>• Muscle can relax</p>
+            </div>
+
+            <div class="example-box">
+                <h3>💉 Medical Connection: Botox</h3>
+                <p><strong>Botox blocks acetylcholine release:</strong></p>
+                <p>• Prevents neuromuscular junction from working</p>
+                <p>• No signal → no contraction</p>
+                <p>• Muscle temporarily paralyzed</p>
+                <p>• Used to reduce wrinkles (stops facial muscles contracting)</p>
+                <p>• Effect wears off after 3-6 months as new junctions form</p>
+            </div>
+
+            <div class="mcq-section">
+                <div class="mcq-question">❓ What chemical messenger carries the signal across the neuromuscular junction?</div>
+                <ul class="mcq-options">
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'ATP is energy, not a messenger chemical at the neuromuscular junction.', 'Acetylcholine is the neurotransmitter that carries the signal from nerve to muscle.')">A) ATP</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Calcium triggers release but is not the messenger that crosses the gap.', 'Acetylcholine is the neurotransmitter that carries the signal from nerve to muscle.')">B) Calcium</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, true, 'Correct! Acetylcholine is released by the neuron and binds to muscle receptors.', 'Acetylcholine is the neurotransmitter that carries the signal from nerve to muscle.')">C) Acetylcholine</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Myosin is a contractile protein, not a chemical messenger.', 'Acetylcholine is the neurotransmitter that carries the signal from nerve to muscle.')">D) Myosin</li>
+                </ul>
+                <div class="mcq-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 19: Energy for Muscle Contraction -->
+    <div class="slide">
+        <h1>⚡ Energy for Muscle Contraction</h1>
+        <div class="content">
+            <h3>Muscles Need LOTS of Energy!</h3>
+
+            <div class="simple-box">
+                <p>ATP is needed for:</p>
+                <p>• Movement of myosin heads (power stroke)</p>
+                <p>• Active reabsorption of Ca²⁺ by sarcoplasmic reticulum</p>
+                <p>• Breaking cross-bridges (detaching myosin from actin)</p>
+            </div>
+
+            <h3>Three Ways to Make ATP:</h3>
+
+            <div class="simple-box">
+                <p><strong>1. Creatine Phosphate - FASTEST</strong></p>
+                <p>• Immediate energy source</p>
+                <p>• Stored in muscle ready to use</p>
+                <p>• ADP + PCr → ATP + Cr</p>
+                <p>• Very rapid but limited supply</p>
+                <p>• Used for: <span class="highlight">Short bursts (0-10 seconds)</span></p>
+                <p>• Example: Sprinting, heavy lifting</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>2. Anaerobic Respiration - FAST</strong></p>
+                <p>• Uses glucose without oxygen</p>
+                <p>• ATP produced via glycolysis</p>
+                <p>• Produces lactate as waste product</p>
+                <p>• Build-up of lactate causes fatigue</p>
+                <p>• Used for: <span class="highlight">High-intensity (30-60 seconds)</span></p>
+                <p>• Example: 400m sprint, intense exercise</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>3. Aerobic Respiration - SUSTAINABLE</strong></p>
+                <p>• Uses oxygen in mitochondria</p>
+                <p>• Oxidative phosphorylation</p>
+                <p>• Produces LOTS of ATP (36 per glucose)</p>
+                <p>• Used for: <span class="highlight">Long duration, low-intensity</span></p>
+                <p>• Example: Marathon running, walking</p>
+            </div>
+
+            <button class="definition-toggle" onclick="toggleDefinition(this)">📖 Compare Energy Systems</button>
+            <div class="definition-content">
+                <table>
+                    <tr>
+                        <th>System</th>
+                        <th>Speed</th>
+                        <th>Duration</th>
+                        <th>ATP Yield</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Creatine Phosphate</strong></td>
+                        <td>Fastest</td>
+                        <td>0-10 seconds</td>
+                        <td>1 ATP per PCr</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Anaerobic</strong></td>
+                        <td>Fast</td>
+                        <td>30-60 seconds</td>
+                        <td>2 ATP per glucose</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Aerobic</strong></td>
+                        <td>Slower</td>
+                        <td>Hours</td>
+                        <td>36 ATP per glucose</td>
+                    </tr>
+                </table>
+                
+                <p><strong>Most activities use a COMBINATION of all three!</strong></p>
+            </div>
+
+            <div class="example-box">
+                <h3>🏃 Example: Running 100m vs Marathon</h3>
+                <p><strong>100m Sprint (10 seconds):</strong></p>
+                <p>• Mainly creatine phosphate</p>
+                <p>• Some anaerobic respiration</p>
+                <p>• Very little aerobic</p>
+                <p>• Result: Explosive power, quick fatigue</p>
+                
+                <p><strong>Marathon (2-4 hours):</strong></p>
+                <p>• Almost entirely aerobic respiration</p>
+                <p>• Requires constant oxygen supply</p>
+                <p>• Uses fat as well as glucose</p>
+                <p>• Result: Sustainable but slower pace</p>
+            </div>
+
+            <div class="mcq-section">
+                <div class="mcq-question">❓ Which energy system would a weightlifter use when lifting a very heavy weight once?</div>
+                <ul class="mcq-options">
+                    <li class="mcq-option" onclick="checkAnswer(this, true, 'Correct! Creatine phosphate provides immediate energy for very short, intense bursts.', 'Creatine phosphate is used for immediate, short bursts of intense activity.')">A) Creatine phosphate</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Anaerobic is for slightly longer activity (30-60 seconds), not a single lift.', 'Creatine phosphate is used for immediate, short bursts of intense activity.')">B) Anaerobic respiration</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'Aerobic is for long-duration, not a single heavy lift.', 'Creatine phosphate is used for immediate, short bursts of intense activity.')">C) Aerobic respiration</li>
+                    <li class="mcq-option" onclick="checkAnswer(this, false, 'All three is incorrect - creatine phosphate alone provides energy for this.', 'Creatine phosphate is used for immediate, short bursts of intense activity.')">D) All three equally</li>
+                </ul>
+                <div class="mcq-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 20: Locomotion & Summary -->
+    <div class="slide">
+        <h1>🚶 Locomotion - Putting It All Together</h1>
+        <div class="content">
+            <h3>How Muscles Work in Pairs - Antagonistic Pairs</h3>
+
+            <div class="simple-box">
+                <p><strong>When a muscle contracts</strong> it's called an <span class="highlight">agonist</span></p>
+                <p><strong>When a muscle relaxes</strong> it's called an <span class="highlight">antagonist</span></p>
+                <p>Muscles work in pairs to create movement!</p>
+            </div>
+
+            <div class="example-box">
+                <h3>💪 Example: Biceps and Triceps (Upper Arm)</h3>
+                <p><strong>Flexion (bending arm):</strong></p>
+                <p>• Biceps CONTRACTS (agonist) → pulls forearm up</p>
+                <p>• Triceps RELAXES (antagonist) → allows movement</p>
+                
+                <p><strong>Extension (straightening arm):</strong></p>
+                <p>• Triceps CONTRACTS (agonist) → pulls forearm down</p>
+                <p>• Biceps RELAXES (antagonist) → allows movement</p>
+                
+                <p><strong>Note:</strong> Flexors (like biceps) are stronger than extensors (like triceps)</p>
+            </div>
+
+            <div class="simple-box">
+                <p><strong>📚 Summary - Everything We've Learned:</strong></p>
+                <p>1. <strong>Bones</strong> provide structure, support, protection, and make blood cells</p>
+                <p>2. <strong>Joints</strong> connect bones - synovial (movable), cartilaginous (slight movement), fibrous (no movement)</p>
+                <p>3. <strong>Three muscle types:</strong> Skeletal (voluntary), Cardiac (heart), Smooth (organs)</p>
+                <p>4. <strong>Sarcomeres</strong> are the functional units where contraction happens</p>
+                <p>5. <strong>Sliding filament theory:</strong> Myosin pulls actin using ATP energy</p>
+                <p>6. <strong>Calcium</strong> is essential - exposes binding sites for contraction</p>
+                <p>7. <strong>Neuromuscular junction</strong> - where nerve signals trigger muscle contraction</p>
+                <p>8. <strong>Energy systems:</strong> Creatine phosphate (fast), Anaerobic (medium), Aerobic (sustained)</p>
+                <p>9. <strong>Antagonistic pairs</strong> - muscles work together for coordinated movement</p>
+            </div>
+
+            <div class="example-box">
+                <h3>🎯 The Complete Picture</h3>
+                <p><strong>When you decide to move your arm:</strong></p>
+                <p>1. Brain sends signal down motor neuron</p>
+                <p>2. Signal reaches neuromuscular junction</p>
+                <p>3. Acetylcholine released → muscle depolarizes</p>
+                <p>4. Ca²⁺ released from sarcoplasmic reticulum</p>
+                <p>5. Ca²⁺ exposes binding sites on actin</p>
+                <p>6. Myosin heads bind and pull (using ATP)</p>
+                <p>7. Sarcomeres shorten → muscle contracts</p>
+                <p>8. Bones move at joints</p>
+                <p>9. Your arm moves!</p>
+                <p><strong>All of this happens in milliseconds! 🤯</strong></p>
+            </div>
+
+            <div class="diagram-label">
+                <p><strong>✅ Well Done!</strong></p>
+                <p>You now understand how bones, muscles, and joints work together to create movement!</p>
+                <p>Remember: Your body is an amazing machine where structure (bones), connections (joints), and movement (muscles) all work perfectly together! 💪🦴</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <div class="progress">
+            <span id="slideNumber">1</span> / <span id="totalSlides">20</span>
+        </div>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+</div>
+
+<script>
+    let currentSlide = 1;
+    const totalSlides = document.querySelectorAll('.slide').length;
+    
+    document.getElementById('totalSlides').textContent = totalSlides;
+
+    function showSlide(n) {
+        const slides = document.querySelectorAll('.slide');
+        
+        if (n > totalSlides) { currentSlide = totalSlides; }
+        if (n < 1) { currentSlide = 1; }
+        
+        slides.forEach(slide => slide.classList.remove('active'));
+        slides[currentSlide - 1].classList.add('active');
+        
+        document.getElementById('slideNumber').textContent = currentSlide;
+        document.getElementById('prevBtn').disabled = (currentSlide === 1);
+        document.getElementById('nextBtn').disabled = (currentSlide === totalSlides);
+        
+        // Reset MCQ answers when changing slides
+        document.querySelectorAll('.mcq-option').forEach(option => {
+            option.classList.remove('correct', 'incorrect');
+            option.style.pointerEvents = 'auto';
+        });
+        document.querySelectorAll('.mcq-feedback').forEach(feedback => {
+            feedback.classList.remove('show', 'correct-feedback', 'incorrect-feedback');
+        });
+
+        // Scroll to top when changing slides
+        window.scrollTo(0, 0);
+    }
+
+    function changeSlide(direction) {
+        currentSlide += direction;
+        showSlide(currentSlide);
+    }
+
+    function toggleDefinition(button) {
+        const content = button.nextElementSibling;
+        content.classList.toggle('show');
+        button.textContent = content.classList.contains('show') 
+            ? '📖 Hide Information' 
+            : '📖 Show More Information';
+    }
+
+    function checkAnswer(option, isCorrect, explanation, correctExplanation) {
+        const allOptions = option.parentElement.querySelectorAll('.mcq-option');
+        const feedback = option.closest('.mcq-section').querySelector('.mcq-feedback');
+        
+        // Disable all options after first click
+        allOptions.forEach(opt => opt.style.pointerEvents = 'none');
+        
+        if (isCorrect) {
+            option.classList.add('correct');
+            feedback.textContent = '✅ Correct! ' + correctExplanation;
+            feedback.classList.add('show', 'correct-feedback');
+        } else {
+            option.classList.add('incorrect');
+            // Highlight the correct answer
+            allOptions.forEach(opt => {
+                const onclickStr = opt.getAttribute('onclick');
+                if (onclickStr && onclickStr.includes('true')) {
+                    opt.classList.add('correct');
+                }
+            });
+            feedback.textContent = '❌ Incorrect. ' + explanation;
+            feedback.classList.add('show', 'incorrect-feedback');
+        }
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'ArrowLeft' && currentSlide > 1) {
+            changeSlide(-1);
+        } else if (event.key === 'ArrowRight' && currentSlide < totalSlides) {
+            changeSlide(1);
+        }
+    });
+
+    // Initialize
+    showSlide(currentSlide);
+</script>
+```
+
+</body>
+</html>
